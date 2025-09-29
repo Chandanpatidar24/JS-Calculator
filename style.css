@@ -1,0 +1,364 @@
+/* General body styles */
+body{
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+font-family: monospace;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+font-size: clamp(1.5em, 2.5vw, 5em);
+}
+
+/* Container for calculator */
+.box {
+background: #2d2d2d;
+width: 90%;
+max-width: 400px; 
+margin: 50px auto;
+padding: 1.5rem;  
+border-radius: 10px; 
+box-sizing: border-box;
+min-height: 350px;
+box-shadow: 1px 2px 10px  #111;
+}
+
+/* Input display container */
+.outerInput {
+background: #1a1a1a;
+border-radius: 15px;
+padding: 20px;
+margin-bottom: 20px;
+box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Calculator display */
+#display {
+width: 100%;
+background: transparent;
+border: none;
+outline: none;
+color: white;
+font-size: clamp(2rem, 6vw, 3rem);
+font-weight: 300;
+text-align: right;
+letter-spacing: 1px;
+min-height: 50px;
+font-family: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+}
+
+/* Button grid container */
+.buttons{
+display: grid;
+grid-template-columns: repeat(4,  minmax(40px, 65px));
+gap: 20px;
+padding: 5px;
+margin: 5px;
+
+}
+/* Allow grid children to inherit grid layout */
+.buttons > div {
+display: contents; 
+}
+
+/* General button styling */
+button{
+font-size: clamp(1.9rem, 4vw, 2.1rem);
+border: none;
+cursor: pointer;
+display: flex; 
+justify-content: center;
+align-items: center;
+border-radius: 20px;
+font-weight: 500; 
+transition: all 0.15s ease;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+
+
+}
+
+/* Button hover effect */
+button:hover {
+transform: translateY(-3px);
+box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Button active/pressed effect */
+button:active {
+transform: translateY(-1px);
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Clear and backspace buttons */
+.clear ,
+ .backspace {
+background: #e9542f;
+color: white;
+}
+.clear:hover,.backspace:hover{
+background: #f78062;
+}
+
+/* Zero button styling */
+#zero{
+border-radius: 35px;
+grid-column: span 2;
+width: auto;
+justify-content: flex-start;
+padding-left: 25px;
+}
+#zero:hover{
+background: rgb(140, 141, 139);
+}
+.function:hover {
+background: #ffad33;
+}
+
+
+/* Number buttons */
+.number {
+background: #505050;
+color: white;
+}
+
+.number:hover {
+background: #888787;
+}
+
+
+/* Operator buttons */
+.operator {
+background: #ff9500;
+color: white;
+}
+
+.operator:hover {
+background: #ffad33;
+}
+
+/* Equals button */
+.equals {
+background: #ff9500;
+color: white;
+}
+
+.equals:hover {
+background: #ffad33;
+}
+
+/* Material icons styling */
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}
+
+.backspace .material-symbols-outlined {
+  font-size: 2.5rem; 
+}
+
+
+
+
+/* Responsive media queries */
+@media (max-width: 320px) {
+.box {padding: 15px;}
+.backspace .material-symbols-outlined {font-size: 1.7rem;}
+
+button {
+    width: 55px;
+    height: 55px;
+    font-size: 1rem;
+}
+
+.buttons { gap: 10px;}
+
+#display {
+    font-size: 1.8rem;
+    min-height: 40px;
+}
+
+}
+
+
+@media (min-width: 321px) and (max-width: 424px) {
+.buttons {
+grid-template-columns: repeat(4, 60px);
+gap: 12px;
+}
+.backspace .material-symbols-outlined {
+  font-size: 2rem;
+}
+
+.box {
+    padding: 20px;
+    max-width: 320px;
+}
+
+button {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+}
+
+#display {padding: 15px;}
+}
+
+
+@media (min-width: 425px) and (max-width: 767px) {
+.box {
+max-width: 350px;
+padding: 18px;
+}
+
+.backspace .material-symbols-outlined {
+  font-size: 2.1rem;
+}
+
+.buttons {
+    grid-template-columns: repeat(4, minmax(50px, 70px));
+    gap: 14px;
+}
+
+button {
+    width: 65px;
+    height: 65px;
+    font-size: 1.6rem;
+}
+
+#display {
+    font-size: 2rem;
+    padding: 15px;
+}
+}
+
+
+
+
+@media (max-height: 600px) and (orientation: landscape) {
+body {padding: 10px;}
+
+.box {padding: 15px;}
+
+button {
+    width: 50px;
+    height: 50px;
+}
+
+.display {
+    padding: 10px;
+    margin-bottom: 15px;
+}   
+
+#display {min-height: 35px;}
+}
+
+
+
+@media (min-width: 768px) and (max-width: 1024px) {
+.box {
+    max-width: 450px;   
+    padding: 1.6rem;
+}
+
+button {
+    width: 80px;
+    height: 65px;
+    font-size: 1.8rem;
+    border-radius: 25px; 
+}
+
+.buttons {
+    gap: 15px;
+    grid-template-columns: repeat(4, 80px);
+}
+
+#zero {
+    width: 175px; 
+    height: 50px;
+    border-radius: 40px;
+}
+
+#display {
+    font-size: 2.5rem;
+    min-height: 60px;
+}
+
+.outerInput {padding: 25px;}
+}
+
+
+@media (min-width: 1025px) {
+.box {
+    max-width: 500px;
+    padding: 2.2rem;
+}
+
+button {
+    width: 90px;
+    height: 50px;
+    font-size: 2rem;
+    border-radius: 20px;
+}
+
+.buttons {
+    gap: 30px;
+    grid-template-columns: repeat(4, 80px); 
+}
+
+#zero {
+    width: 210px; 
+    height: 50px;
+    border-radius: 20px;
+}
+
+#display {
+    font-size: 3rem;
+    min-height: 50px;
+}
+
+.outerInput {padding: 20px;}
+} 
+
+@media (min-width: 1440px) {
+.box {
+    max-width: 550px;
+    padding: 3rem;
+}
+
+button {
+    width: 100px;
+    height: 70px;
+    font-size:   2rem;
+    border-radius: 20px;
+}
+
+.buttons {
+    gap: 35px;
+    grid-template-columns: repeat(4,80px);
+}
+
+#zero {
+    width: 215px; 
+    height: 65px;
+    border-radius: 20px;
+}
+
+#display {
+    font-size: 4.2rem;
+    min-height: 40px;
+}
+
+}
+
+
+button:focus {
+outline: 2px solid #ff9500;
+outline-offset: 2px;
+}
+
+
+
